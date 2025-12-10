@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AetherNet+</string>
+    <string name="notification_channel_mesh">Mesh Network Service</string>
+    <string name="notification_channel_transfer">File Transfers</string>
+</resources>
