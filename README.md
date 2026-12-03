@@ -40,7 +40,7 @@ The project also includes REST and WebSocket clients for account services and cl
 | **Accounts and cloud** | Authentication, registration, session storage, REST clients, WebSocket chat, and synchronization components. |
 | **Native interface** | Jetpack Compose screens for discovery, messaging, friends, home, mesh monitoring, and settings. |
 
-Transport availability depends on the device hardware, Android version, granted permissions, and—in the case of Nearby Connections—Google Play services.
+Transport availability depends on the device hardware, Android version, granted permissions, and, for Nearby Connections, Google Play services.
 
 ## Architecture
 
@@ -116,8 +116,8 @@ The `_backup_20251127_033745/` directory is a historical snapshot. The root Grad
 ### Clone and open
 
 ```bash
-git clone https://github.com/Drekbutnumb/AetherNet5.git
-cd AetherNet5
+git clone https://github.com/Drekbutnumb/aethernet-source.git
+cd aethernet-source
 ```
 
 Open the repository root in Android Studio, select JDK 17 for Gradle, install any requested SDK components, and sync the project. Configure the Android SDK location through Android Studio or an untracked `local.properties` file.
@@ -166,6 +166,10 @@ These values are configuration in the source, not confirmation that a hosted bac
 
 `10.0.2.2` is configured for Android emulator access to a host service. For a physical device, configure a reachable server address. The [network security configuration](app/src/main/res/xml/network_security_config.xml) permits cleartext traffic for `localhost` and `10.0.2.2`; other hosts require HTTPS unless the development configuration is deliberately adjusted.
 
+### Hotspot credentials
+
+There is no shared hotspot password in the source. The legacy fallback creates a fresh password when one is not supplied; modern Android uses the credentials assigned by `LocalOnlyHotspot`. Caller-supplied credentials stay runtime inputs. No `.env` file is needed by the Android build; SDK paths and signing credentials belong in untracked local configuration.
+
 ### Device permissions
 
 The [manifest](app/src/main/AndroidManifest.xml) declares permissions for wireless discovery, Bluetooth, nearby Wi-Fi devices, location, foreground services, notifications, camera, and media access. Runtime grants and feature availability vary by Android version. Enable the wireless radios and grant the permissions requested by the app when testing discovery.
@@ -195,6 +199,10 @@ The checked-in test classes are starter examples. They do not establish mesh del
 - Security code includes AES-GCM, key exchange, signing, and secure channel components. However, `CryptoManager.encrypt()` and `decrypt()` currently return their input unchanged. Encryption across application paths requires review and validation before making end-to-end security claims.
 - Historical backups and some compatibility files coexist with the active source. Package declarations can differ from physical directory names.
 - Release builds enable code and resource shrinking. Signing and distribution require a separate release setup.
+
+### Current limits and next steps
+
+This is an Android networking prototype with substantial implementation modules, rather than a validated production mesh. The checked-in tests are starter examples. Establish a reproducible build, replace the documented pass-through crypto paths, and test discovery, reconnects, delivery, and transfer recovery across physical devices before making reliability or encryption guarantees.
 
 ### Contributing
 

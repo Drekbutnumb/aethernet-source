@@ -39,7 +39,7 @@ class HotspotController @Inject constructor(
      * Enable hotspot with SSID and password
      * Uses reflection for legacy devices, LocalOnlyHotspot for modern devices
      */
-    suspend fun enableHotspot(ssid: String = "AetherNet", password: String = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(ByteArray(18).also { java.security.SecureRandom().nextBytes(it) })): Boolean {
+    suspend fun enableHotspot(ssid: String = "AetherNet", password: String = generateHotspotPassword()): Boolean {
         return withContext(Dispatchers.IO) {
             try {
                 if (wifiManager == null) {
@@ -86,6 +86,12 @@ class HotspotController @Inject constructor(
                 false
             }
         }
+    }
+
+    private fun generateHotspotPassword(): String {
+        val bytes = ByteArray(18)
+        java.security.SecureRandom().nextBytes(bytes)
+        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
     }
 
     /**
